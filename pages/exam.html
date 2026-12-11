@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><title>Exam · Exam Portal</title></head><body>
+<header class="topbar"><div class="brand"><div class="logo">EP</div><span id="title">Loading exam…</span></div>
+  <div class="who"><span class="hide-sm" id="sname"></span><span class="timer" id="timer" aria-live="off">--:--</span></div></header>
+<div class="exam-shell" id="shell">
+  <aside class="palette">
+    <h4>Questions</h4><div class="pgrid" id="pal"></div>
+    <div class="legend"><span><i style="background:var(--navy);border-color:var(--navy)"></i>Current</span><span><i style="background:var(--blue-100);border-color:var(--blue-400)"></i>Answered</span><span><i></i>Not answered</span></div>
+  </aside>
+  <main class="exam-main">
+    <div class="qhead" style="margin:0"><div class="actions"><span class="qnum" id="qno"></span><span class="tag" id="qtopic"></span></div><span class="badge b-info" id="qmarks"></span></div>
+    <div class="card" style="margin:0"><div class="qtext" id="qtext"></div></div>
+    <div class="opts" id="opts" role="radiogroup"></div>
+    <div class="workbench hidden" id="wb">
+      <div class="pane">
+        <div class="pane-head"><div class="tabs"><button class="on" data-lang="javascript">script.js</button><button data-lang="html">index.html</button></div><span>Ctrl + Space for suggestions</span></div>
+        <div id="editor"></div><textarea id="fallback" class="hidden" spellcheck="false" aria-label="Code editor"></textarea>
+      </div>
+      <div class="pane">
+        <div class="pane-head light"><b style="font-weight:600">Live preview (document.write / innerHTML)</b>
+          <div class="actions"><label style="display:flex;gap:6px;align-items:center;font-size:12.5px"><input type="checkbox" id="auto" checked> Auto refresh</label><button class="btn btn-primary btn-sm" id="run">Run</button></div></div>
+        <iframe id="preview" class="preview" sandbox="allow-scripts allow-modals" title="Live preview"></iframe>
+        <div class="console" id="console" aria-label="Console output"></div>
+      </div>
+    </div>
+    <div class="nav-bar"><button class="btn btn-outline" id="prev">Previous</button>
+      <div class="actions"><button class="btn btn-primary" id="next">Next question</button><button class="btn btn-success hidden" id="submit">Submit exam</button></div></div>
+  </main>
+</div>
+<div class="center hidden" id="done"><div class="done-box"><div class="tick">✓</div><h2>Exam submitted</h2><p id="donemsg" style="color:var(--muted)"></p><p style="color:var(--muted);margin-top:10px">Your instructor will share your result. You can close this window.</p></div></div>
+<div class="overlay hidden" id="overlay"><div><span class="spinner dark"></span><p id="overmsg" style="font-weight:500"></p><p style="color:var(--muted);font-size:13.5px">Please keep this window open.</p></div></div>
+<footer class="footer">THIS SYSTEM IS DESIGNED BY <b>WAIZ JAMAL ASHRAF</b></footer>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/exam.js"></script>
+</body></html>

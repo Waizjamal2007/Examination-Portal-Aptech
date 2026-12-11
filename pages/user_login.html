@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><title>Student sign in · Exam Portal</title></head><body>
+<div class="auth">
+  <div class="auth-brand">
+    <div class="brand"><div class="logo">EP</div>Exam Portal</div>
+    <h1>Your exam starts when you are ready.</h1>
+    <p>Enter your details exactly as your instructor told you. Your timer begins only when you press Start exam.</p>
+    <ul class="auth-list"><li>Answers save automatically</li><li>Submit appears on the last question</li><li>Your paper is submitted when time ends</li></ul>
+  </div>
+  <div class="auth-form">
+    <form class="auth-card" id="f" novalidate>
+      <h2>Student sign in</h2><p class="sub">All four fields are required.</p>
+      <div class="field"><label for="name">Your name</label><input class="input" id="name" autocomplete="name" required></div>
+      <div class="field"><label for="faculty">Faculty name</label><input class="input" id="faculty" required></div>
+      <div class="field"><label for="timing">Class timings</label><input class="input" id="timing" placeholder="e.g. Mon–Wed–Fri, 7–9 PM" required></div>
+      <div class="field"><label for="batch">Batch code</label><input class="input" id="batch" required><small>Type it exactly as given. A correct batch code earns 1 mark.</small></div>
+      <div class="form-error" id="err"></div>
+      <button class="btn btn-primary btn-block" id="btn">Continue</button>
+    </form>
+  </div>
+</div>
+<footer class="footer">THIS SYSTEM IS DESIGNED BY <b>WAIZ JAMAL ASHRAF</b></footer>
+<script src="/static/js/common.js"></script>
+<script>
+$('#f').onsubmit = async e => {
+  e.preventDefault(); $('#err').textContent = '';
+  const body = { name: $('#name').value.trim(), faculty: $('#faculty').value.trim(), timing: $('#timing').value.trim(), batch_code: $('#batch').value.trim() };
+  if (Object.values(body).some(v => !v)) { $('#err').textContent = 'Fill in all four fields.'; return; }
+  const b = $('#btn'); busy(b, true, 'Checking…');
+  try { await api('/api/user/login', { method: 'POST', body }); location.href = '/User/dashboard'; }
+  catch (x) { $('#err').textContent = x.message; busy(b, false); }
+};
+</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><title>Admin · Exam Portal</title></head><body>
+<header class="topbar"><div class="brand"><div class="logo">EP</div>Exam Portal <span class="tag" style="margin-left:4px">Admin</span></div>
+  <div class="who"><span class="hide-sm">admin@gmail.com</span><button class="btn btn-outline btn-sm" id="logout">Sign out</button></div></header>
+<div class="shell">
+  <nav class="sidebar"><button class="active" data-view="create">Create exam</button><button data-view="exams">Published exams</button></nav>
+  <main class="main">
+    <section class="view" id="view-create">
+      <h1 class="page-title">Create exam</h1><p class="page-sub">Research topics with AI, review the paper, then publish it to a batch.</p>
+      <div class="card">
+        <h3 style="margin-bottom:12px">Research topics</h3>
+        <div class="search"><input class="input" id="topics" placeholder="What should this exam cover? e.g. if else, for loop, arrays, DOM innerHTML"><button class="btn btn-primary" id="gen">Research and generate</button></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">Exam settings</h3>
+        <div class="grid g3">
+          <div class="field"><label for="etitle">Exam title</label><input class="input" id="etitle" value="JavaScript Fundamentals"></div>
+          <div class="field"><label>Paper type</label><div class="seg" id="seg"><button class="on" data-t="mcq">Multiple choice</button><button data-t="qa">Q/A coding</button></div></div>
+          <div class="field"><label for="count">Number of questions</label><input class="input" id="count" type="number" min="1" max="40" value="10"></div>
+          <div class="field"><label for="total">Total marks</label><input class="input" id="total" type="number" min="2" step="0.5" value="21"></div>
+          <div class="field"><label for="passing">Passing marks</label><input class="input" id="passing" type="number" min="0" step="0.5" value="11"></div>
+          <div class="field"><label for="duration">Time per student</label><div class="row"><input class="input" id="duration" type="number" min="1" value="1"><select class="input" id="unit" style="max-width:120px"><option value="60">hours</option><option value="1">minutes</option></select></div></div>
+          <div class="field"><label for="batch">Batch code</label><input class="input" id="batch" placeholder="e.g. 7878F"></div>
+        </div>
+        <p class="note" style="margin-top:6px">1 mark is kept for the batch code. A student gets it only by typing exactly the same code. The other marks are divided across the questions.</p>
+      </div>
+      <div id="review" class="hidden">
+        <div class="card"><h3 style="margin-bottom:8px">AI exam plan</h3><p id="plan" style="white-space:pre-wrap;color:#30425d"></p></div>
+        <div class="card">
+          <div class="card-head"><h3>Review questions</h3><div class="actions"><button class="btn btn-outline btn-sm" id="dist">Distribute marks evenly</button><button class="btn btn-outline btn-sm" id="addq">Add question</button></div></div>
+          <div id="qlist"></div>
+        </div>
+        <div class="publish-bar"><div id="sum"></div><button class="btn btn-primary" id="publish">Publish exam</button></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-exams">
+      <h1 class="page-title">Published exams</h1><p class="page-sub">Open a batch to see results, close it to new students, or export it to Excel.</p>
+      <div class="card"><div class="card-head"><h3>All exams</h3><button class="btn btn-outline btn-sm" id="refresh">Refresh</button></div><div class="table-wrap" id="exams"></div></div>
+      <div class="card hidden" id="rescard">
+        <div class="card-head"><h3 id="restitle"></h3><div class="actions"><button class="btn btn-outline btn-sm hidden" id="recheck">Re-check pending</button><button class="btn btn-outline btn-sm" id="resrefresh">Refresh</button><a class="btn btn-success btn-sm" id="resexport">Export to Excel</a></div></div>
+        <div class="stats" id="stats"></div>
+        <div class="table-wrap" id="results"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="footer">THIS SYSTEM IS DESIGNED BY <b>WAIZ JAMAL ASHRAF</b></footer>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/admin.js"></script>
+</body></html>

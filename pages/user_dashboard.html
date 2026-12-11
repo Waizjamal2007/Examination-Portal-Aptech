@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><title>Instructions · Exam Portal</title></head><body>
+<header class="topbar"><div class="brand"><div class="logo">EP</div><span id="etitle">Exam Portal</span></div>
+  <div class="who"><span class="hide-sm" id="who"></span><button class="btn btn-outline btn-sm" id="logout">Sign out</button></div></header>
+<div class="center"><div class="dash">
+  <div class="card">
+    <div class="card-head"><h3>Your details</h3></div>
+    <div class="facts"><div><small>Name</small><b id="f-name">–</b></div><div><small>Faculty</small><b id="f-fac">–</b></div><div><small>Class timings</small><b id="f-time">–</b></div><div><small>Batch code</small><b id="f-batch">–</b></div></div>
+    <div class="facts"><div><small>Paper type</small><b id="f-type">–</b></div><div><small>Questions</small><b id="f-q">–</b></div><div><small>Time allowed</small><b id="f-dur">–</b></div><div><small>Total marks</small><b id="f-tot">–</b></div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:12px">Read before you start</h3>
+    <ol class="rules">
+      <li>Your timer starts the moment you press Start exam and keeps running even if you close the browser.</li>
+      <li>When your time ends, the paper is submitted automatically with whatever you have answered.</li>
+      <li>Questions appear in a different order for every student.</li>
+      <li>Stay on the exam tab. Each time you switch tabs or minimise the window it is recorded and reported to your instructor.</li>
+      <li>Answers save automatically every 20 seconds. Avoid refreshing the page.</li>
+      <li>Use a stable internet connection, and keep your device charged.</li>
+      <li>The Submit exam button appears on the last question. After submitting you cannot change any answer.</li>
+      <li>Results are not shown here. Your instructor will share them.</li>
+      <li>For coding questions only your logic is checked, not formatting. Use the live preview to test your code.</li>
+    </ol>
+    <label class="agree"><input type="checkbox" id="agree"> I have read and understood these instructions.</label>
+    <div id="state"></div>
+    <button class="btn btn-primary" id="start" disabled>Start exam</button>
+  </div>
+</div></div>
+<footer class="footer">THIS SYSTEM IS DESIGNED BY <b>WAIZ JAMAL ASHRAF</b></footer>
+<script src="/static/js/common.js"></script>
+<script>
+const typeName = t => t === 'mcq' ? 'Multiple choice' : 'Coding (Q/A)';
+const durName = m => m >= 60 ? `${+(m / 60).toFixed(2)} hour${m === 60 ? '' : 's'}` : `${m} minutes`;
+(async () => {
+  let d;
+  try { d = await api('/api/user/me'); } catch (e) { location.href = '/User/login'; return; }
+  $('#etitle').textContent = d.exam.title; $('#who').textContent = d.name;
+  $('#f-name').textContent = d.name; $('#f-fac').textContent = d.faculty; $('#f-time').textContent = d.timing; $('#f-batch').textContent = d.batch;
+  $('#f-type').textContent = typeName(d.exam.type); $('#f-q').textContent = d.exam.questions; $('#f-dur').textContent = durName(d.exam.duration); $('#f-tot').textContent = d.exam.total_marks;
+  const st = $('#state'), start = $('#start');
+  if (d.status === 'in_progress') { start.textContent = 'Resume exam'; st.innerHTML = '<p class="note" style="margin-bottom:14px">You have already started. Your timer is still running.</p>'; }
+  if (d.status === 'submitted' || d.status === 'expired') { start.classList.add('hidden'); $('#agree').parentElement.classList.add('hidden'); st.innerHTML = '<p class="note">Your exam has been submitted. Your instructor will share the result.</p>'; }
+  if (d.status === 'not_started' && !d.exam.active) { start.classList.add('hidden'); st.innerHTML = '<p class="note">This exam is closed.</p>'; }
+  $('#agree').onchange = e => start.disabled = !e.target.checked;
+  start.onclick = () => location.href = '/User/exam';
+})();
+$('#logout').onclick = async () => { await api('/api/user/logout', { method: 'POST' }).catch(() => {}); location.href = '/User/login'; };
+</script></body></html>
